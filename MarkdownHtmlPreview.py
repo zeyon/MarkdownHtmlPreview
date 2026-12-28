@@ -61,6 +61,9 @@ def generate_preview(text):
     # templatefile = open(os.path.join(sublime.packages_path(), "Markdown HTML Preview", "dist", "index.html"), "r")
     # html = templatefile.read()
 
+    # Preserve literal entities when the browser reads the pre element.
+    text = text.replace('&', '&amp;')
+
     # No encoding for ST3
     if int(sublime.version()) > 3000:
         return html.replace("%%%CONTENT%%%", text.replace('<', '&lt;').replace('>', '&gt;'))
